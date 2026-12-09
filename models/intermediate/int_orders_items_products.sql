@@ -2,6 +2,7 @@ SELECT
     soi.order_id AS order_id,
     soi.product_id AS product_id,
     sp.product_category_name AS product_category_name, 
+    so.product_category_name_english AS product_category_name_english,
     soi.order_item_id AS order_item_id,
     soi.seller_id AS seller_id,
     soi.price AS price,
@@ -17,3 +18,5 @@ SELECT
 FROM {{ ref('stg_order_items') }} soi 
 LEFT JOIN {{ ref('stg_products') }} sp 
     ON soi.product_id = sp.product_id  
+LEFT JOIN {{ ref('stg_category_translation') }} so 
+    ON sp.product_category_name = so.product_category_name

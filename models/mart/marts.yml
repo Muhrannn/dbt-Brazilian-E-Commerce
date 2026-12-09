@@ -1,0 +1,186 @@
+
+version: 2
+
+models:
+  # =========================
+  # DIMENSION TABLES
+  # =========================
+
+  - name: dim_customers
+    description: "Customer dimension containing customer identification and location information."
+
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_unique_id
+        description: "Unique customer identifier across customer records."
+        data_tests:
+          - not_null
+
+      - name: customer_zip_code_prefix
+        description: "Customer postal code prefix."
+
+      - name: customer_city
+        description: "Customer city."
+
+      - name: customer_state
+        description: "Customer state."
+
+  - name: dim_products
+    description: "Product dimension containing product attributes and category information."
+
+    columns:
+      - name: product_id
+        description: "Unique identifier for each product."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name
+        description: "Product category name."
+
+      - name: product_weight_g
+        description: "Product weight in grams."
+
+  - name: dim_sellers
+    description: "Seller dimension containing seller identification and location information."
+
+    columns:
+      - name: seller_id
+        description: "Unique identifier for each seller."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_city
+        description: "Seller city."
+
+      - name: seller_state
+        description: "Seller state."
+
+  - name: dim_geolocation
+    description: "Geolocation dimension containing average coordinates for each postal code prefix."
+
+    columns:
+      - name: geolocation_zip_code_prefix
+        description: "Postal code prefix."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: geolocation_lat
+        description: "Average latitude."
+
+      - name: geolocation_lng
+        description: "Average longitude."
+
+  - name: dim_date
+    description: "Date dimension containing calendar information."
+
+    columns:
+      - name: date_key
+        description: "Date identifier in YYYYMMDD format."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: "Full calendar date."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: day
+        description: "Day of the month."
+
+      - name: month
+        description: "Month number."
+
+      - name: year
+        description: "Calendar year."
+
+  # =========================
+  # FACT TABLES
+  # =========================
+
+  - name: fct_orders
+    description: "Order fact table containing order status, customer reference, and order timestamps."
+
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Reference to the customer dimension."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+
+      - name: order_status
+        description: "Current order status."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - created
+                  - approved
+                  - invoiced
+                  - processing
+                  - shipped
+                  - delivered
+                  - unavailable
+                  - canceled
+
+  - name: fct_order_items
+    description: "Order item fact table containing product, seller, price, and freight information."
+
+    columns:
+      - name: order_id
+        description: "Reference to the order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_orders')
+                field: order_id
+
+      - name: order_item_id
+        description: "Item sequence within an order."
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: "Reference to the product dimension."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id
+
+      - name: seller_id
+        description: "Reference to the seller dimension."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_id
+
+      - name: price
+        description: "Product selling price."
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        description: "Freight cost for the order item."
