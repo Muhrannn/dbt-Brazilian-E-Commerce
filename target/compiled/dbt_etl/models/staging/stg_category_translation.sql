@@ -1,0 +1,4 @@
+SELECT  
+    TRIM(product_category_name) as product_category_name,
+    TRIM(product_category_name_english) as product_category_name_english 
+FROM "etl_dbt"."raw"."category_translation"

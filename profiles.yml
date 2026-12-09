@@ -1,0 +1,14 @@
+dbt_etl:
+  target: dev
+
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST') }}"
+      user: admin
+      password: admin
+      port: "{{ env_var('DBT_PORT') | int }}"
+      dbname: etl_dbt
+      schema: commerce
+      threads: 4
+      keepalives_idle: 0

@@ -1,0 +1,133 @@
+
+services:
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:18
+    container_name: dbt_scv_postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: etl_dbt
+
+    ports:
+      - "15433:5432"
+
+    volumes:
+        - postgres_data:/var/lib/postgresql
+        - ./data:/data:ro
+        
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d etl_dbt"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - dbt_scv_network
+
+
+  # Database GUI
+  dbgate:
+    image: dbgate/dbgate
+    container_name: dbt_scv_dbgate
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    ports:
+      - "15425:3000"
+
+    environment:
+      CONNECTIONS: scv
+      LABEL_scv: "SCV PostgreSQL"
+      SERVER_scv: postgres
+      USER_scv: admin
+      PASSWORD_scv: admin
+      PORT_scv: "5432"
+      ENGINE_scv: postgres@dbgate-plugin-postgres
+
+    volumes:
+      - dbgate_data:/root/.dbgate
+
+    networks:
+      - dbt_scv_network
+
+
+  # DBT Core
+  dbt:
+    build:
+      context: ./docker/dbt
+      dockerfile: Dockerfile
+
+    container_name: dbt_scv_core
+
+    profiles:
+      - dbt
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      DBT_PROFILES_DIR: /usr/app
+      DBT_HOST: postgres
+      DBT_PORT: 5432
+
+    volumes:
+      - .:/usr/app
+
+    working_dir: /usr/app
+
+    networks:
+      - dbt_scv_network
+
+
+  # DBT Documentation
+  dbt-docs:
+    build:
+      context: ./docker/dbt
+      dockerfile: Dockerfile
+
+    container_name: dbt_scv_docs
+
+    profiles:
+      - docs
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      DBT_PROFILES_DIR: /usr/app
+      DBT_HOST: postgres
+      DBT_PORT: 5432
+
+    volumes:
+      - .:/usr/app
+
+    working_dir: /usr/app
+
+    ports:
+      - "15481:8080"
+
+    command: >
+      bash -c "dbt docs generate &&
+      dbt docs serve --host 0.0.0.0 --port 8080"
+
+    networks:
+      - dbt_scv_network
+
+
+volumes:
+  postgres_data:
+  dbgate_data:
+
+
+networks:
+  dbt_scv_network:
+    driver: bridge
