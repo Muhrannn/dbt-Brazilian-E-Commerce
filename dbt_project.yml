@@ -20,9 +20,7 @@ models:
   dbt_etl:
     staging:
       +materialized: view
-
     intermediate:
       +materialized: view
-
-    marts:
+    mart:
       +materialized: table

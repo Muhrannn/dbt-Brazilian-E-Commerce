@@ -1,28 +1,18 @@
 {
-    "path_count": 144,
-    "parsed_path_count": 7,
+    "path_count": 153,
+    "parsed_path_count": 0,
     "static_analysis_path_count": 0,
     "static_analysis_parsed_path_count": 0,
     "is_partial_parse_enabled": true,
     "is_static_analysis_enabled": true,
-    "read_files_elapsed": 0.6586389959998087,
-    "load_macros_elapsed": 0.0008527979998689261,
-    "parse_project_elapsed": 0.4212079920002907,
-    "patch_sources_elapsed": 4.670099997383659e-05,
-    "process_manifest_elapsed": 0.0056811009999364614,
-    "load_all_elapsed": 1.6795106090003173,
+    "read_files_elapsed": 0.26597381599992787,
+    "load_all_elapsed": 0.4000925029999962,
     "projects": [
         {
             "project_name": "dbt_etl",
-            "elapsed": 0.42099414399990565,
-            "parsers": [
-                {
-                    "parser": "test",
-                    "elapsed": 0.4209777519999989,
-                    "parsed_path_count": 7
-                }
-            ],
-            "parsed_path_count": 7
+            "elapsed": 0,
+            "parsers": [],
+            "parsed_path_count": 0
         },
         {
             "project_name": "dbt_postgres",

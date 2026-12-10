@@ -1,8 +1,13 @@
 
-  create view "etl_dbt"."commerce"."dim_products__dbt_tmp"
+  
     
-    
-  as (
+
+  create  table "etl_dbt"."commerce"."dim_products__dbt_tmp"
+  
+  
+    as
+  
+  (
     SELECT DISTINCT
     product_id,
     product_category_name,
@@ -16,3 +21,4 @@
 FROM "etl_dbt"."commerce"."int_orders_items_products"
 WHERE product_id IS NOT NULL
   );
+  

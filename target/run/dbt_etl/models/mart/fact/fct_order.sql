@@ -1,8 +1,13 @@
 
-  create view "etl_dbt"."commerce"."fct_order__dbt_tmp"
+  
     
-    
-  as (
+
+  create  table "etl_dbt"."commerce"."fct_order__dbt_tmp"
+  
+  
+    as
+  
+  (
     SELECT
     o.order_id,
     o.customer_id,
@@ -16,3 +21,4 @@ FROM "etl_dbt"."commerce"."int_orders_customers" o
 LEFT JOIN "etl_dbt"."commerce"."dim_customers" dc
     ON o.customer_id = dc.customer_id
   );
+  

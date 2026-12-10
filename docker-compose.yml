@@ -16,9 +16,9 @@ services:
       - "15433:5432"
 
     volumes:
-        - postgres_data:/var/lib/postgresql
-        - ./data:/data:ro
-        
+      - postgres_data:/var/lib/postgresql
+      - ./data:/data:ro
+
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U admin -d etl_dbt"]
       interval: 5s
@@ -27,7 +27,6 @@ services:
 
     networks:
       - dbt_scv_network
-
 
   # Database GUI
   dbgate:
@@ -57,7 +56,6 @@ services:
     networks:
       - dbt_scv_network
 
-
   # DBT Core
   dbt:
     build:
@@ -86,7 +84,6 @@ services:
     networks:
       - dbt_scv_network
 
-
   # DBT Documentation
   dbt-docs:
     build:
@@ -113,20 +110,20 @@ services:
     working_dir: /usr/app
 
     ports:
-      - "15481:8080"
+      - "8082:8082"
+
+    entrypoint: []
 
     command: >
       bash -c "dbt docs generate &&
-      dbt docs serve --host 0.0.0.0 --port 8080"
+      dbt docs serve --host 0.0.0.0 --port 8082"
 
     networks:
       - dbt_scv_network
 
-
 volumes:
   postgres_data:
   dbgate_data:
-
 
 networks:
   dbt_scv_network:

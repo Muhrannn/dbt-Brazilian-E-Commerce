@@ -1,8 +1,13 @@
 
-  create view "etl_dbt"."commerce"."dim_date__dbt_tmp"
+  
     
-    
-  as (
+
+  create  table "etl_dbt"."commerce"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
     WITH date_range AS (
     SELECT
         MIN(order_purchase_timestamp::DATE) AS min_date,
@@ -28,3 +33,4 @@ SELECT
     EXTRACT(YEAR FROM full_date)::INT AS year
 FROM date_series
   );
+  
