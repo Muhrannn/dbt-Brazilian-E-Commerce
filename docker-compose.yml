@@ -127,4 +127,5 @@ volumes:
 
 networks:
   dbt_scv_network:
-    driver: bridge
+    external: true
+    name: dbt-brazzilion-e-commerce_dbt_scv_network

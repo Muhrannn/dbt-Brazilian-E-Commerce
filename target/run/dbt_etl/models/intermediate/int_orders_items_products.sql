@@ -23,6 +23,6 @@
 FROM "etl_dbt"."commerce"."stg_order_items" soi 
 LEFT JOIN "etl_dbt"."commerce"."stg_products" sp 
     ON soi.product_id = sp.product_id  
-LEFT JOIN "etl_dbt"."commerce"."stg_category_translation" so 
+LEFT JOIN "etl_dbt"."commerce"."category_translation" so 
     ON sp.product_category_name = so.product_category_name
   );

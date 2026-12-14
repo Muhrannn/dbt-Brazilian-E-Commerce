@@ -2,123 +2,115 @@
 version: 2
 
 models:
-  # =========================
-  # DIMENSION TABLES
-  # =========================
-
   - name: dim_customers
-    description: "Customer dimension containing customer identification and location information."
+    description: "Tabel dimensi yang menyimpan informasi identitas dan lokasi pelanggan."
 
     columns:
       - name: customer_id
-        description: "Unique identifier for each customer."
+        description: "Identitas unik untuk setiap pelanggan."
         data_tests:
           - unique
           - not_null
 
       - name: customer_unique_id
-        description: "Unique customer identifier across customer records."
+        description: "Identitas unik pelanggan yang menghubungkan beberapa catatan pelanggan."
         data_tests:
           - not_null
 
       - name: customer_zip_code_prefix
-        description: "Customer postal code prefix."
+        description: "Awalan kode pos pelanggan."
 
       - name: customer_city
-        description: "Customer city."
+        description: "Kota tempat tinggal pelanggan."
 
       - name: customer_state
-        description: "Customer state."
+        description: "Negara bagian tempat tinggal pelanggan."
 
   - name: dim_products
-    description: "Product dimension containing product attributes and category information."
+    description: "Tabel dimensi yang menyimpan informasi produk, atribut produk, dan kategori produk."
 
     columns:
       - name: product_id
-        description: "Unique identifier for each product."
+        description: "Identitas unik untuk setiap produk."
         data_tests:
           - unique
           - not_null
 
       - name: product_category_name
-        description: "Product category name."
+        description: "Nama kategori produk."
 
       - name: product_weight_g
-        description: "Product weight in grams."
+        description: "Berat produk dalam satuan gram."
 
   - name: dim_sellers
-    description: "Seller dimension containing seller identification and location information."
+    description: "Tabel dimensi yang menyimpan informasi identitas dan lokasi penjual."
 
     columns:
       - name: seller_id
-        description: "Unique identifier for each seller."
+        description: "Identitas unik untuk setiap penjual."
         data_tests:
           - unique
           - not_null
 
       - name: seller_city
-        description: "Seller city."
+        description: "Kota tempat penjual berada."
 
       - name: seller_state
-        description: "Seller state."
+        description: "Negara bagian tempat penjual berada."
 
   - name: dim_geolocation
-    description: "Geolocation dimension containing average coordinates for each postal code prefix."
+    description: "Tabel dimensi yang menyimpan informasi koordinat geografis berdasarkan awalan kode pos."
 
     columns:
       - name: geolocation_zip_code_prefix
-        description: "Postal code prefix."
+        description: "Awalan kode pos untuk mengidentifikasi lokasi geografis."
         data_tests:
           - unique
           - not_null
 
       - name: geolocation_lat
-        description: "Average latitude."
+        description: "Rata-rata koordinat lintang lokasi geografis."
 
       - name: geolocation_lng
-        description: "Average longitude."
+        description: "Rata-rata koordinat bujur lokasi geografis."
 
   - name: dim_date
-    description: "Date dimension containing calendar information."
+    description: "Tabel dimensi yang menyimpan informasi kalender untuk mendukung analisis berdasarkan waktu."
 
     columns:
       - name: date_key
-        description: "Date identifier in YYYYMMDD format."
+        description: "Identitas tanggal dengan format YYYYMMDD."
         data_tests:
           - unique
           - not_null
 
       - name: full_date
-        description: "Full calendar date."
+        description: "Tanggal kalender lengkap."
         data_tests:
           - unique
           - not_null
 
       - name: day
-        description: "Day of the month."
+        description: "Nomor hari dalam satu bulan."
 
       - name: month
-        description: "Month number."
+        description: "Nomor bulan dalam satu tahun."
 
       - name: year
-        description: "Calendar year."
+        description: "Tahun kalender."
 
-  # =========================
-  # FACT TABLES
-  # =========================
-
-  - name: fct_orders
-    description: "Order fact table containing order status, customer reference, and order timestamps."
+  - name: fct_order
+    description: "Tabel fakta yang menyimpan informasi pesanan, status pesanan, referensi pelanggan, dan waktu transaksi."
 
     columns:
       - name: order_id
-        description: "Unique identifier for each order."
+        description: "Identitas unik untuk setiap pesanan."
         data_tests:
           - unique
           - not_null
 
       - name: customer_id
-        description: "Reference to the customer dimension."
+        description: "Referensi identitas pelanggan."
         data_tests:
           - not_null
           - relationships:
@@ -126,38 +118,38 @@ models:
               field: customer_id
 
       - name: order_status
-        description: "Current order status."
+        description: "Status pesanan pelanggan."
         data_tests:
           - accepted_values:
               values:
-                - created
-                - approved
-                - invoiced
-                - processing
-                - shipped
-                - delivered
-                - unavailable
-                - canceled
+                - Delivered
+                - Shipped
+                - Canceled
+                - Unavailable
+                - Invoiced
+                - Processing
+                - Created
+                - Approved
 
   - name: fct_order_items
-    description: "Order item fact table containing product, seller, price, and freight information."
+    description: "Tabel fakta yang menyimpan informasi detail setiap item pesanan, termasuk produk, penjual, harga, dan biaya pengiriman."
 
     columns:
       - name: order_id
-        description: "Reference to the order."
+        description: "Referensi identitas pesanan."
         data_tests:
           - not_null
           - relationships:
-              to: ref('fct_orders')
+              to: ref('fct_order')
               field: order_id
 
       - name: order_item_id
-        description: "Item sequence within an order."
+        description: "Nomor urut item dalam suatu pesanan."
         data_tests:
           - not_null
 
       - name: product_id
-        description: "Reference to the product dimension."
+        description: "Referensi identitas produk."
         data_tests:
           - not_null
           - relationships:
@@ -165,7 +157,7 @@ models:
               field: product_id
 
       - name: seller_id
-        description: "Reference to the seller dimension."
+        description: "Referensi identitas penjual."
         data_tests:
           - not_null
           - relationships:
@@ -173,9 +165,75 @@ models:
               field: seller_id
 
       - name: price
-        description: "Product selling price."
+        description: "Harga jual produk."
         data_tests:
           - not_null
 
       - name: freight_value
-        description: "Freight cost for the order item."
+        description: "Biaya pengiriman untuk setiap item pesanan."
+
+  - name: fct_order_payment_summary
+    description: "Tabel fakta untuk menganalisis ringkasan pembayaran pesanan yang telah terkirim."
+
+    columns:
+      - name: order_id
+        description: "Identitas unik untuk setiap pesanan."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Referensi identitas pelanggan."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: total_payment
+        description: "Total nilai pembayaran untuk setiap pesanan."
+        data_tests:
+          - not_null
+
+  - name: fct_order_geolocation
+    description: "Tabel fakta untuk menganalisis persebaran pesanan berdasarkan lokasi geografis pelanggan."
+
+    columns:
+      - name: order_id
+        description: "Identitas unik untuk setiap pesanan."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: "Referensi identitas pelanggan."
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+
+      - name: order_status
+        description: "Status pesanan pelanggan."
+        data_tests:
+          - not_null
+
+      - name: order_purchase_timestamp
+        description: "Waktu ketika pesanan dibuat."
+        data_tests:
+          - not_null
+
+      - name: customer_city
+        description: "Kota tempat tinggal pelanggan."
+
+      - name: customer_state
+        description: "Negara bagian tempat tinggal pelanggan."
+
+      - name: customer_zip_code_prefix
+        description: "Awalan kode pos pelanggan."
+
+      - name: geolocation_lat
+        description: "Koordinat lintang lokasi geografis pelanggan."
+
+      - name: geolocation_lng
+        description: "Koordinat bujur lokasi geografis pelanggan."

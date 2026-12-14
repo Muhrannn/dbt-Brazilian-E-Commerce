@@ -30,7 +30,3 @@ WITH (FORMAT CSV, HEADER TRUE, DELIMITER ',');
 COPY raw.sellers
 FROM '/data/olist_sellers_dataset.csv'
 WITH (FORMAT CSV, HEADER TRUE, DELIMITER ',');
-
-COPY raw.category_translation
-FROM '/data/product_category_name_translation.csv'
-WITH (FORMAT CSV, HEADER TRUE, DELIMITER ',');

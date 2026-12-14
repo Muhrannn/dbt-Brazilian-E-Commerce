@@ -1,7 +1,6 @@
 
 CREATE SCHEMA IF NOT EXISTS raw;
 
--- 1. Customers
 CREATE TABLE raw.customers (
     customer_id TEXT,
     customer_unique_id TEXT,
@@ -10,7 +9,6 @@ CREATE TABLE raw.customers (
     customer_state TEXT
 );
 
--- 2. Geolocation
 CREATE TABLE raw.geolocation (
     geolocation_zip_code_prefix TEXT,
     geolocation_lat TEXT,
@@ -19,7 +17,6 @@ CREATE TABLE raw.geolocation (
     geolocation_state TEXT
 );
 
--- 3. Order Items
 CREATE TABLE raw.order_items (
     order_id TEXT,
     order_item_id TEXT,
@@ -30,7 +27,6 @@ CREATE TABLE raw.order_items (
     freight_value TEXT
 );
 
--- 4. Order Payments
 CREATE TABLE raw.order_payments (
     order_id TEXT,
     payment_sequential TEXT,
@@ -39,7 +35,6 @@ CREATE TABLE raw.order_payments (
     payment_value TEXT
 );
 
--- 5. Order Reviews
 CREATE TABLE raw.order_reviews (
     review_id TEXT,
     order_id TEXT,
@@ -50,7 +45,6 @@ CREATE TABLE raw.order_reviews (
     review_answer_timestamp TEXT
 );
 
--- 6. Orders
 CREATE TABLE raw.orders (
     order_id TEXT,
     customer_id TEXT,
@@ -62,7 +56,6 @@ CREATE TABLE raw.orders (
     order_estimated_delivery_date TEXT
 );
 
--- 7. Products
 CREATE TABLE raw.products (
     product_id TEXT,
     product_category_name TEXT,
@@ -75,16 +68,9 @@ CREATE TABLE raw.products (
     product_width_cm TEXT
 );
 
--- 8. Sellers
 CREATE TABLE raw.sellers (
     seller_id TEXT,
     seller_zip_code_prefix TEXT,
     seller_city TEXT,
     seller_state TEXT
-);
-
--- 9. Category Translation
-CREATE TABLE raw.category_translation (
-    product_category_name TEXT,
-    product_category_name_english TEXT
 );

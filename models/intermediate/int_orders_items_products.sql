@@ -18,5 +18,5 @@ SELECT
 FROM {{ ref('stg_order_items') }} soi 
 LEFT JOIN {{ ref('stg_products') }} sp 
     ON soi.product_id = sp.product_id  
-LEFT JOIN {{ ref('stg_category_translation') }} so 
+LEFT JOIN {{ ref('category_translation') }} so 
     ON sp.product_category_name = so.product_category_name

@@ -3,130 +3,167 @@ version: 2
 
 sources:
   - name: staging
-    description: "Raw data from Brazilian E-Commerce Olist dataset"
+    description: "Data mentah dari dataset Brazilian E-Commerce Olist."
     schema: raw
 
     tables:
       - name: customers
+        description: "Data mentah pelanggan."
+
       - name: geolocation
+        description: "Data mentah koordinat geografis."
+
       - name: order_items
+        description: "Data mentah detail item pesanan."
+
       - name: order_payments
+        description: "Data mentah transaksi pembayaran pesanan."
+
       - name: order_reviews
+        description: "Data mentah ulasan pelanggan."
+
       - name: orders
+        description: "Data mentah pesanan pelanggan."
+
       - name: products
+        description: "Data mentah informasi produk."
+
       - name: sellers
-      - name: category_translation
+        description: "Data mentah informasi penjual."
 
 models:
-  - name: stg_category_translation
-    description: "Staging model for category translation data"
-    columns:
-      - name: product_category_name
-        data_tests:
-          - unique
-          - not_null
-      - name: product_category_name_english
-        data_tests:
-          - not_null
-
   - name: stg_customers
-    description: "Staging model for customer data"
+    description: "Model staging untuk membersihkan dan menstandarkan data pelanggan."
     columns:
       - name: customer_id
-        description: "Unique identifier for each customer"
+        description: "Identitas unik untuk setiap pelanggan."
         data_tests:
           - unique
           - not_null
 
   - name: stg_geolocation
-    description: "Staging model for geolocation data"
+    description: "Model staging untuk membersihkan dan menstandarkan data koordinat geografis."
     columns:
       - name: geolocation_zip_code_prefix
+        description: "Awalan kode pos untuk mengidentifikasi lokasi geografis."
         data_tests:
           - not_null
+
       - name: geolocation_lat
+        description: "Koordinat lintang lokasi geografis."
         data_tests:
           - not_null
+
       - name: geolocation_lng
+        description: "Koordinat bujur lokasi geografis."
         data_tests:
           - not_null
 
   - name: stg_order_items
-    description: "Staging model for order item data"
+    description: "Model staging untuk membersihkan dan menstandarkan data detail item pesanan."
     columns:
       - name: order_id
+        description: "Identitas pesanan yang memiliki item produk."
         data_tests:
           - not_null
+
       - name: order_item_id
+        description: "Nomor urut item dalam suatu pesanan."
         data_tests:
           - not_null
+
       - name: product_id
+        description: "Identitas produk yang dipesan."
         data_tests:
           - not_null
+
       - name: seller_id
+        description: "Identitas penjual yang menyediakan produk."
         data_tests:
           - not_null
+
       - name: price
+        description: "Harga jual produk."
         data_tests:
           - not_null
 
   - name: stg_order_payments
-    description: "Staging model for order payment data"
+    description: "Model staging untuk membersihkan dan menstandarkan data pembayaran pesanan."
     columns:
       - name: order_id
+        description: "Identitas pesanan yang terkait dengan pembayaran."
         data_tests:
           - not_null
+
       - name: payment_sequential
+        description: "Urutan pembayaran dalam suatu pesanan."
         data_tests:
           - not_null
+
       - name: payment_type
+        description: "Jenis metode pembayaran yang digunakan."
         data_tests:
           - not_null
+
       - name: payment_value
+        description: "Nilai pembayaran."
         data_tests:
           - not_null
 
   - name: stg_order_reviews
-    description: "Staging model for order review data"
+    description: "Model staging untuk membersihkan dan menstandarkan data ulasan pelanggan."
     columns:
       - name: review_id
+        description: "Identitas unik untuk setiap ulasan."
         data_tests:
           - not_null
+
       - name: order_id
+        description: "Identitas pesanan yang mendapatkan ulasan."
         data_tests:
           - not_null
+
       - name: review_score
+        description: "Skor penilaian yang diberikan pelanggan."
         data_tests:
           - not_null
 
   - name: stg_orders
-    description: "Staging model for order data"
+    description: "Model staging untuk membersihkan dan menstandarkan data pesanan pelanggan."
     columns:
       - name: order_id
+        description: "Identitas unik untuk setiap pesanan."
         data_tests:
           - unique
           - not_null
+
       - name: customer_id
+        description: "Identitas pelanggan yang melakukan pesanan."
         data_tests:
           - not_null
+
       - name: order_status
+        description: "Status pesanan pelanggan."
         data_tests:
           - not_null
 
   - name: stg_products
-    description: "Staging model for product data"
+    description: "Model staging untuk membersihkan dan menstandarkan informasi produk."
     columns:
       - name: product_id
+        description: "Identitas unik untuk setiap produk."
         data_tests:
           - unique
           - not_null
+
       # product_category_name sengaja tidak diberi not_null
-      # karena sebelumnya ditemukan 610 nilai NULL
+      # karena sebelumnya ditemukan 610 nilai NULL.
 
   - name: stg_sellers
-    description: "Staging model for seller data"
+    description: "Model staging untuk membersihkan dan menstandarkan informasi penjual."
     columns:
       - name: seller_id
+        description: "Identitas unik untuk setiap penjual."
         data_tests:
           - unique
           - not_null
