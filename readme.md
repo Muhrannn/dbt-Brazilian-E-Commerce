@@ -44,13 +44,40 @@ docker compose ps
 
 Pastikan container PostgreSQL berada dalam kondisi `running` atau `healthy`.
 
-## 3. Menyiapkan Database dan Raw Data
+## 3. Menyiapkan Database dan Memasukkan Raw Data
 
-Sebelum menjalankan DBT, pastikan database PostgreSQL sudah tersedia dan data mentah dari dataset Brazilian E-Commerce sudah dimuat ke dalam schema `raw`.
+Sebelum menjalankan DBT, lakukan persiapan database dan pemuatan data mentah melalui **DbGate**.
 
-Data yang digunakan meliputi tabel customers, geolocation, order_items, order_payments, order_reviews, orders, products, dan sellers.
+**a. Membuka DbGate**
 
-Pastikan nama tabel dan kolom sesuai dengan konfigurasi source DBT pada project.
+Buka DbGate melalui browser menggunakan alamat berikut:
+
+http://localhost:15425/
+
+Pastikan koneksi ke database PostgreSQL berhasil.
+
+**b. Membuat Tabel**
+
+1. Buka file `insert_raw/create_table.sql` melalui Visual Studio Code.
+2. Salin seluruh query SQL.
+3. Buka SQL Editor pada DbGate.
+4. Pilih database yang digunakan, kemudian jalankan query untuk membuat seluruh tabel pada schema `raw`.
+
+**c. Memasukkan Raw Data**
+
+1. Buka file `insert_raw/append_data.sql` melalui Visual Studio Code.
+2. Salin query SQL yang tersedia.
+3. Jalankan query tersebut melalui SQL Editor DbGate untuk memasukkan data CSV ke masing-masing tabel menggunakan perintah `COPY`.
+
+**d. Memastikan Data Berhasil Dimuat**
+
+Periksa tabel pada DbGate dan jalankan query berikut:
+
+```sql
+SELECT COUNT(*) FROM raw.customers;
+```
+
+Lakukan pemeriksaan serupa pada tabel raw lainnya. Pastikan seluruh data berhasil dimuat sebelum melanjutkan ke tahap berikutnya.
 
 ## 4. Memeriksa Koneksi DBT
 
