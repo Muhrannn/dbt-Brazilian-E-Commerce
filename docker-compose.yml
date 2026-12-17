@@ -127,5 +127,4 @@ volumes:
 
 networks:
   dbt_scv_network:
-    external: true
-    name: dbt-brazzilion-e-commerce_dbt_scv_network
+    name: dbt-brazilian-e-commerce_dbt_scv_network
